@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Доброе утро ☀️</title>
+<title>Доброе утречко ☀️</title>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
 <style>
 :root {
@@ -186,46 +186,46 @@ var TOTAL = 5;
 
 var screens = {
   wake: {
-    step: 0, emoji: "☀️", title: "Доброе утро!", text: "Ты уже проснулась?",
+    step: 0, emoji: "☀️", title: "Доброе утречко!", text: "Ты уже проснулась, солнышко?",
     buttons: [
       { label: "Да, проснулась 😊", go: "mood" },
-      { label: "Ещё сплю 😴", go: "sleep", alt: true }
+      { label: "Ещё чуточку сплю 😴", go: "sleep", alt: true }
     ]
   },
   sleep: {
-    step: 0, emoji: "☕", title: "Ого, ты отвечаешь во сне?", text: "Тогда пора просыпаться. Потянись, выпей воды или кофе.",
+    step: 0, emoji: "☕", title: "Ого, ты отвечаешь во сне?", text: "Тогда пора просыпаться. Потянись, выпей кофейку 😊",
     buttons: [{ label: "Ну ладно, проснулась", go: "mood" }]
   },
   mood: {
-    step: 1, emoji: "🌈", title: "Как настроение?", text: "Выбери честно.",
+    step: 1, emoji: "🌈", title: "Как настроеньице?", text: "",
     buttons: [
-      { label: "Отличное 😎", go: "mood_good" },
-      { label: "Нормальное 🙂", go: "mood_ok", alt: true },
+      { label: "Отличненькое 😎", go: "mood_good" },
+      { label: "Нормальненькое 🙂", go: "mood_ok", alt: true },
       { label: "Не очень 🥱", go: "mood_bad", alt: true }
     ]
   },
   mood_good: {
-    step: 1, emoji: "🎉", title: "Вот и супер!", text: "С такого настроения день всегда начинается лучше.",
+    step: 1, emoji: "🎉", title: "Вот и славненько!", text: "С такого настроеньица денёк всегда начинается лучше.",
     buttons: [{ label: "Дальше", go: "know" }]
   },
   mood_ok: {
-    step: 1, emoji: "🙂", title: "Нормальное — тоже хорошо", text: "А дальше может стать ещё лучше.",
+    step: 1, emoji: "🙂", title: "Нормальненькое — тоже хорошо", text: "А дальше может стать ещё лучше.",
     buttons: [{ label: "Дальше", go: "know" }]
   },
   mood_bad: {
-    step: 1, emoji: "🌻", title: "Ничего, это поправимо", text: "Сейчас попробую тебя развеселить.",
+    step: 1, emoji: "🌻", title: "Ничего, это поправимо", text: "Сейчас попробую тебя чуточку развеселить.",
     buttons: [{ label: "Попробуй", go: "know" }]
   },
   know: {
-    step: 2, emoji: "🤔", title: "А ты знаешь, что…", text: "Есть одна важная вещь.",
+    step: 2, emoji: "🤔", title: "А ты знаешь, что…", text: "Есть одна важная вещица.",
     buttons: [{ label: "Что?", go: "pretty" }]
   },
   pretty: {
-    step: 2, emoji: "🌷", title: "Ты очень красивая", text: "Правда. И это не обсуждается 😌",
-    buttons: [{ label: "Ой, спасибо 🙈", go: "remember" }]
+    step: 2, emoji: "🌷", title: "Ты очень красивая", text: "Правда-правда. И это не обсуждается 😌",
+    buttons: [{ label: "Ой, спасибочки 🙈", go: "remember" }]
   },
   remember: {
-    step: 3, emoji: "💭", title: "А ты помнишь кое-что?", text: "Одну маленькую вещь.",
+    step: 3, emoji: "💭", title: "А ты помнишь кое-что?", text: "Одну маленькую вещичку.",
     buttons: [
       { label: "Помню 😏", go: "call" },
       { label: "Не помню 🤷‍♀️", go: "remind", alt: true }
@@ -236,7 +236,7 @@ var screens = {
     buttons: [{ label: "Напоминай", go: "call" }]
   },
   call: {
-    step: 4, emoji: "📞", title: "Позвони мне!", text: "Жду твоего звонка 😎",
+    step: 4, emoji: "📞", title: "Позвони мне хоть разочек!", text: "Жду твоего звоночка 😎",
     final: true
   }
 };
@@ -326,7 +326,7 @@ function render(id) {
       main.textContent = "Позвоню 😊";
       main.onclick = function () {
         h.textContent = "Ура! Жду 🎉";
-        p.textContent = "Телефон уже рядом.";
+        p.textContent = "Телефончик уже рядом.";
         burst();
       };
     }
