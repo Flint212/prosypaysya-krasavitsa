@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Доброе утро ☀️</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  --bg1: #ffe3ef;
+  --bg2: #fff0e0;
+  --bg3: #e8e0ff;
+  --bg4: #dff6ff;
+  --card: rgba(255, 255, 255, 0.55);
+  --card-border: rgba(255, 255, 255, 0.95);
+  --text: #5b2a5e;
+  --text-soft: #7d4a80;
+  --btn-from: #ee7fc0;
+  --btn-to: #a98bff;
+  --btn-glow: rgba(238, 127, 192, 0.55);
+  --btn2-bg: rgba(255, 255, 255, 0.9);
+  --btn2-text: #9a3f8f;
+  --dot: rgba(91, 42, 94, 0.2);
+  --dot-on: #ee7fc0;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg1: #4a2447;
+    --bg2: #3d2a55;
+    --bg3: #2f2d63;
+    --bg4: #2a4560;
+    --card: rgba(255, 255, 255, 0.12);
+    --card-border: rgba(255, 255, 255, 0.3);
+    --text: #fff0fa;
+    --text-soft: #f4d6ee;
+    --btn2-bg: rgba(255, 255, 255, 0.92);
+    --dot: rgba(255, 255, 255, 0.3);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg1: #4a2447; --bg2: #3d2a55; --bg3: #2f2d63; --bg4: #2a4560;
+  --card: rgba(255, 255, 255, 0.12); --card-border: rgba(255, 255, 255, 0.3);
+  --text: #fff0fa; --text-soft: #f4d6ee; --dot: rgba(255, 255, 255, 0.3);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { height: 100%; margin: 0; }
+body {
+  font-family: "Nunito", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  color: var(--text);
+  background: linear-gradient(135deg, var(--bg1), var(--bg2), var(--bg3), var(--bg4), var(--bg1));
+  background-size: 400% 400%;
+  animation: bgshift 22s ease infinite;
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden;
+}
+@keyframes bgshift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+.blob {
+  position: fixed; border-radius: 50%; filter: blur(70px); opacity: 0.75; pointer-events: none;
+  animation: drift 14s ease-in-out infinite alternate;
+}
+.blob.b1 { width: 360px; height: 360px; background: #ffb8d9; top: -100px; left: -100px; }
+.blob.b2 { width: 400px; height: 400px; background: #c9b8ff; bottom: -140px; right: -120px; animation-delay: -5s; }
+.blob.b3 { width: 300px; height: 300px; background: #ffd9b8; top: 40%; left: 65%; animation-delay: -9s; }
+.blob.b4 { width: 280px; height: 280px; background: #b8f0e0; bottom: 8%; left: -90px; animation-delay: -3s; }
+.blob.b5 { width: 260px; height: 260px; background: #b8dcff; top: 5%; right: 10%; animation-delay: -7s; }
+@keyframes drift {
+  from { transform: translate(0, 0) scale(1); }
+  to { transform: translate(50px, 70px) scale(1.25); }
+}
+.sparkles { position: fixed; inset: 0; pointer-events: none; }
+.sparkles i {
+  position: absolute; width: 6px; height: 6px; border-radius: 50%; background: #fff;
+  box-shadow: 0 0 10px 3px rgba(255, 255, 255, 0.9);
+  animation: twinkle 3s ease-in-out infinite;
+}
+@keyframes twinkle {
+  0%, 100% { opacity: 0.1; transform: scale(0.6); }
+  50% { opacity: 1; transform: scale(1.3); }
+}
+.float { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 3; }
+.float span {
+  position: absolute; bottom: -60px;
+  animation: rise linear forwards;
+  filter: drop-shadow(0 4px 8px rgba(150, 70, 140, 0.25));
+}
+@keyframes rise {
+  to { transform: translateY(-120vh) rotate(40deg); opacity: 0; }
+}
+.card {
+  position: relative; z-index: 2; width: min(92vw, 480px); min-height: 400px;
+  background: var(--card);
+  backdrop-filter: blur(22px) saturate(140%); -webkit-backdrop-filter: blur(22px) saturate(140%);
+  border: 2px solid var(--card-border);
+  border-radius: 42px; padding: 38px 24px 48px;
+  box-shadow: 0 25px 70px rgba(170, 90, 160, 0.3), inset 0 0 40px rgba(255, 255, 255, 0.5);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center;
+}
+.screen { animation: in 0.7s cubic-bezier(.2, 1.3, .3, 1) both; width: 100%; }
+.screen.out { animation: out 0.35s ease-in both; }
+@keyframes in {
+  from { opacity: 0; transform: translateY(50px) scale(0.85) rotate(-3deg); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes out {
+  to { opacity: 0; transform: translateY(-50px) scale(0.85) rotate(3deg); }
+}
+.emoji {
+  display: inline-block; font-size: 90px; line-height: 1; margin-bottom: 14px;
+  filter: drop-shadow(0 10px 16px rgba(170, 90, 160, 0.35));
+  animation: bounce 2s ease-in-out infinite;
+}
+@keyframes bounce {
+  0%, 100% { transform: translateY(0) rotate(-5deg) scale(1); }
+  50% { transform: translateY(-14px) rotate(5deg) scale(1.1); }
+}
+h1 {
+  font-size: 33px; font-weight: 900; line-height: 1.15; margin: 0 0 10px;
+  color: var(--text);
+}
+p {
+  font-size: 20px; font-weight: 700; line-height: 1.4; margin: 0 0 24px;
+  color: var(--text-soft);
+}
+.btns { display: flex; flex-direction: column; gap: 12px; align-items: center; }
+button, a.btn {
+  font: inherit; font-size: 20px; font-weight: 800; cursor: pointer;
+  border: 0; border-radius: 999px; padding: 15px 32px; min-width: 240px;
+  color: #fff; text-decoration: none; display: inline-block;
+  background: linear-gradient(135deg, var(--btn-from), var(--btn-to));
+  box-shadow: 0 10px 24px var(--btn-glow), inset 0 2px 0 rgba(255, 255, 255, 0.5);
+  transition: transform 0.15s;
+  animation: glow 2.6s ease-in-out infinite;
+}
+@keyframes glow {
+  0%, 100% { box-shadow: 0 10px 24px var(--btn-glow), inset 0 2px 0 rgba(255, 255, 255, 0.5); }
+  50% { box-shadow: 0 10px 38px rgba(169, 139, 255, 0.8), inset 0 2px 0 rgba(255, 255, 255, 0.5); }
+}
+button:hover, a.btn:hover { transform: translateY(-3px) scale(1.04); }
+button:active, a.btn:active { transform: scale(0.94); }
+button.alt {
+  background: var(--btn2-bg); color: var(--btn2-text); animation: none;
+  box-shadow: 0 8px 20px rgba(170, 90, 160, 0.22);
+}
+.dots { position: absolute; bottom: 18px; left: 0; right: 0; display: flex; justify-content: center; gap: 9px; }
+.dots i {
+  width: 11px; height: 11px; border-radius: 50%;
+  background: var(--dot); transition: 0.4s;
+}
+.dots i.on { background: var(--dot-on); transform: scale(1.4); box-shadow: 0 0 12px var(--dot-on); }
+#runaway { transition: transform 0.25s cubic-bezier(.3, 1.5, .5, 1); }
+</style>
+</head>
+<body>
+<div class="blob b1"></div>
+<div class="blob b2"></div>
+<div class="blob b3"></div>
+<div class="blob b4"></div>
+<div class="blob b5"></div>
+<div class="sparkles" id="sparkles"></div>
+<div class="float" id="float"></div>
+<div class="card" id="card">
+  <div id="stage"></div>
+  <div class="dots" id="dots"></div>
+</div>
+
+<script>
+// Вставь свой номер в международном формате, например "+48123456789".
+// Если оставить пустым, кнопка просто покажет «Ура! Жду».
+var PHONE = "";
+
+var stage = document.getElementById("stage");
+var dotsEl = document.getElementById("dots");
+var floatBox = document.getElementById("float");
+var TOTAL = 5;
+
+var screens = {
+  wake: {
+    step: 0, emoji: "☀️", title: "Доброе утро!", text: "Ты уже проснулась?",
+    buttons: [
+      { label: "Да, проснулась 😊", go: "mood" },
+      { label: "Ещё сплю 😴", go: "sleep", alt: true }
+    ]
+  },
+  sleep: {
+    step: 0, emoji: "☕", title: "Ого, ты отвечаешь во сне?", text: "Тогда пора просыпаться. Потянись, выпей воды или кофе.",
+    buttons: [{ label: "Ну ладно, проснулась", go: "mood" }]
+  },
+  mood: {
+    step: 1, emoji: "🌈", title: "Как настроение?", text: "Выбери честно.",
+    buttons: [
+      { label: "Отличное 😎", go: "mood_good" },
+      { label: "Нормальное 🙂", go: "mood_ok", alt: true },
+      { label: "Не очень 🥱", go: "mood_bad", alt: true }
+    ]
+  },
+  mood_good: {
+    step: 1, emoji: "🎉", title: "Вот и супер!", text: "С такого настроения день всегда начинается лучше.",
+    buttons: [{ label: "Дальше", go: "know" }]
+  },
+  mood_ok: {
+    step: 1, emoji: "🙂", title: "Нормальное — тоже хорошо", text: "А дальше может стать ещё лучше.",
+    buttons: [{ label: "Дальше", go: "know" }]
+  },
+  mood_bad: {
+    step: 1, emoji: "🌻", title: "Ничего, это поправимо", text: "Сейчас попробую тебя развеселить.",
+    buttons: [{ label: "Попробуй", go: "know" }]
+  },
+  know: {
+    step: 2, emoji: "🤔", title: "А ты знаешь, что…", text: "Есть одна важная вещь.",
+    buttons: [{ label: "Что?", go: "pretty" }]
+  },
+  pretty: {
+    step: 2, emoji: "🌷", title: "Ты очень красивая", text: "Правда. И это не обсуждается 😌",
+    buttons: [{ label: "Ой, спасибо 🙈", go: "remember" }]
+  },
+  remember: {
+    step: 3, emoji: "💭", title: "А ты помнишь кое-что?", text: "Одну маленькую вещь.",
+    buttons: [
+      { label: "Помню 😏", go: "call" },
+      { label: "Не помню 🤷‍♀️", go: "remind", alt: true }
+    ]
+  },
+  remind: {
+    step: 3, emoji: "😄", title: "Ничего, сейчас напомню", text: "Читай дальше.",
+    buttons: [{ label: "Напоминай", go: "call" }]
+  },
+  call: {
+    step: 4, emoji: "📞", title: "Позвони мне!", text: "Жду твоего звонка 😎",
+    final: true
+  }
+};
+
+function makeSparkles() {
+  var box = document.getElementById("sparkles");
+  for (var i = 0; i < 40; i++) {
+    var d = document.createElement("i");
+    d.style.left = Math.random() * 100 + "vw";
+    d.style.top = Math.random() * 100 + "vh";
+    d.style.animationDelay = Math.random() * 3 + "s";
+    d.style.animationDuration = 2 + Math.random() * 3 + "s";
+    box.appendChild(d);
+  }
+}
+makeSparkles();
+
+function buildDots(step) {
+  dotsEl.innerHTML = "";
+  for (var i = 0; i < TOTAL; i++) {
+    var d = document.createElement("i");
+    if (i <= step) d.className = "on";
+    dotsEl.appendChild(d);
+  }
+}
+
+function spawn(icons, count, minSize, maxSize, minDur, maxDur) {
+  for (var i = 0; i < count; i++) {
+    var s = document.createElement("span");
+    s.textContent = icons[Math.floor(Math.random() * icons.length)];
+    s.style.left = Math.random() * 100 + "vw";
+    s.style.fontSize = (minSize + Math.random() * (maxSize - minSize)) + "px";
+    var dur = minDur + Math.random() * (maxDur - minDur);
+    s.style.animationDuration = dur + "s";
+    s.style.animationDelay = Math.random() * 1.2 + "s";
+    floatBox.appendChild(s);
+    (function (el, t) { setTimeout(function () { el.remove(); }, (t + 2) * 1000); })(s, dur);
+  }
+}
+
+function ambient() {
+  spawn(["🌸", "✨", "🦋", "☁️", "🌷", "🌼"], 2, 18, 34, 8, 12);
+}
+setInterval(ambient, 1300);
+ambient();
+
+function burst() {
+  spawn(["🌸", "🌷", "✨", "🦋", "🎀", "🌼", "⭐"], 30, 24, 48, 3.5, 7);
+}
+
+function dodge(btn) {
+  var x = (Math.random() - 0.5) * 240;
+  var y = (Math.random() - 0.5) * 170;
+  btn.style.transform = "translate(" + x + "px," + y + "px) rotate(" + (Math.random() * 30 - 15) + "deg)";
+}
+
+function render(id) {
+  var s = screens[id];
+  buildDots(s.step);
+  var wrap = document.createElement("div");
+  wrap.className = "screen";
+
+  var e = document.createElement("span");
+  e.className = "emoji";
+  e.textContent = s.emoji;
+  var h = document.createElement("h1");
+  h.textContent = s.title;
+  var p = document.createElement("p");
+  p.textContent = s.text;
+  wrap.appendChild(e);
+  wrap.appendChild(h);
+  wrap.appendChild(p);
+
+  var box = document.createElement("div");
+  box.className = "btns";
+
+  if (s.final) {
+    var main;
+    if (PHONE) {
+      main = document.createElement("a");
+      main.href = "tel:" + PHONE;
+      main.className = "btn";
+      main.textContent = "Позвонить 📞";
+      main.onclick = function () { burst(); };
+    } else {
+      main = document.createElement("button");
+      main.textContent = "Позвоню 😊";
+      main.onclick = function () {
+        h.textContent = "Ура! Жду 🎉";
+        p.textContent = "Телефон уже рядом.";
+        burst();
+      };
+    }
+    box.appendChild(main);
+
+    var no = document.createElement("button");
+    no.id = "runaway";
+    no.className = "alt";
+    no.textContent = "Не хочу 🙅‍♀️";
+    no.onmouseenter = function () { dodge(no); };
+    no.ontouchstart = function (ev) { ev.preventDefault(); dodge(no); };
+    no.onclick = function () { dodge(no); };
+    box.appendChild(no);
+    burst();
+  } else {
+    s.buttons.forEach(function (b) {
+      var btn = document.createElement("button");
+      btn.textContent = b.label;
+      if (b.alt) btn.className = "alt";
+      btn.onclick = function () { go(b.go); };
+      box.appendChild(btn);
+    });
+  }
+  wrap.appendChild(box);
+  stage.innerHTML = "";
+  stage.appendChild(wrap);
+}
+
+function go(id) {
+  var cur = stage.firstChild;
+  if (cur) {
+    cur.classList.add("out");
+    setTimeout(function () { render(id); }, 330);
+  } else {
+    render(id);
+  }
+}
+
+render("wake");
+</script>
+</body>
+</html>
